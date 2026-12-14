@@ -240,10 +240,7 @@ const STORY = {
     { bg: 'assets/bg_arena.jpg' },
     { n: '旁白', cls: 'sys', t: '看台上有我的灯牌，也有别人的名字。' },
     { n: '莎莎', cls: 'me', t: '我只看得见球。' },
-    { match: 'm2', go: 'ch3_video' }
-  ],
-  ch3_video: [
-    { video: 'media/clip_b.mp4', poster: 'assets/bg_arena.jpg', cap: '女单决赛 · 赛点回放', go: 'ch3_after' }
+    { match: 'm2', go: 'ch3_after' }
   ],
   ch3_after: [
     { n: '旁白', cls: 'sys', t: '最后一分落地。我赢了。', img: 'assets/cg_trophy.jpg', cap: ART.cg_trophy[1] },
@@ -391,10 +388,13 @@ const STORY = {
     { n: '大头', t: '赢了的话，还有一件事。' },
     { n: '莎莎', cls: 'me', t: '赢球是我自己的事。' },
     { n: '大头', t: '那我就当你答应了。' },
-    { match: 'm3', winGo: 'ch5_win', loseGo: 'ch5_lose' }
+    { match: 'm3', winGo: 'ch5_replay', loseGo: 'ch5_lose' }
+  ],
+  ch5_replay: [
+    { video: 'media/clip_b.mp4', poster: 'assets/cg_trophy.jpg', cap: '混双决赛 · 最后一分回放', go: 'ch5_win' }
   ],
   ch5_win: [
-    { n: '旁白', cls: 'sys', t: '决胜局。最后一分落地的时候，全场安静了半秒。' },
+    { n: '旁白', cls: 'sys', t: '大屏上的回放停了。全场安静了半秒。' },
     { n: '旁白', cls: 'sys', t: '然后声音才涌上来。', img: 'assets/cg_trophy.jpg', cap: ART.cg_trophy[1] },
     { n: '旁白', cls: 'sys', t: '我赢了。或者，我们赢了。' },
     { n: '旁白', cls: 'sys', t: '他第一个冲过来，手抬到一半，停在我背后，没敢真的抱下去。' },
