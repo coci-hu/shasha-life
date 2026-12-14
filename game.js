@@ -106,7 +106,7 @@ const STORY = {
     { n: '大头', t: '我什么时候抢过——（被教练看一眼）……好吧，偶尔。' },
     { choice: [
       { t: '「先练跑位。」', cls: 'focus', eff: { focus: 8, chem: 5 }, go: 'ch1' },
-      { t: '「他开心就好。」', cls: 'heart', eff: { heart: 5, chem: -3 }, go: 'ch1' },
+      { t: '「他打他的，我打我的。」', cls: 'focus', eff: { focus: 4, heart: -3, chem: -5 }, go: 'ch1' },
       { t: '「教练，能换搭档吗？」', cls: 'focus', eff: { focus: 5, heart: -5, chem: -12 }, go: 'ch1b' }
     ] }
   ],
@@ -160,15 +160,15 @@ const STORY = {
     { n: '旁白', cls: 'sys', t: '周围安静了一秒。快门声像下雨。' },
     { n: '旁白', cls: 'sys', t: '后来我才知道，那天混采区一半的机位，都是他家投的。' },
     { choice: [
-      { t: '接过他的话筒。', cls: 'heart', eff: { heart: 12, cp: 10, focus: -3 }, go: 'ch2c_mic' },
+      { t: '接过话筒，先说：「问球。」', cls: 'focus', eff: { focus: 2, heart: -2, cp: 10 }, go: 'ch2c_mic' },
       { t: '拿记者的话筒。', cls: 'focus', eff: { focus: 8, heart: -5, chem: -3 }, go: 'ch2c_mic_no' },
       { t: '把两支都推开：「先问球。」', cls: 'focus', eff: { focus: 10, heart: 2 }, go: 'ch2c_ball' }
     ] }
   ],
   ch2c_mic: [
-    { n: '旁白', cls: 'sys', t: '我接过。他眼睛亮了一下，很快又装回那副懒散样子。' },
-    { n: '莎莎', cls: 'me', t: '下一个问题。' },
-    { n: '大头', t: '这个可以问久一点。', img: 'assets/cg_datou.jpg', cap: ART.cg_datou[1] },
+    { n: '旁白', cls: 'sys', t: '我接过，但没有看他。' },
+    { n: '莎莎', cls: 'me', t: '问球。' },
+    { n: '大头', t: '行。那问球。', img: 'assets/cg_datou.jpg', cap: ART.cg_datou[1] },
     { go: 'ch2_end' }
   ],
   ch2c_mic_no: [
@@ -208,21 +208,24 @@ const STORY = {
     { n: '大头', t: '嗯。也不全是。你练球的时候，我不吵。' },
     { n: '旁白', cls: 'sys', t: '他说得很轻，像怕惊动什么。' },
     { choice: [
-      { t: '上车，让他送。', cls: 'heart', eff: { heart: 6, chem: 8, focus: -4, cp: 3 }, go: 'ch3_night_car' },
+      { t: '上车，坐后排。', cls: 'focus', eff: { focus: 4, chem: 4, heart: -2 }, go: 'ch3_night_car' },
       { t: '自己走，不回头。', cls: 'focus', eff: { focus: 8, chem: -2 }, go: 'ch3_intro' },
       { t: '叫队友来接。', cls: 'focus', eff: { focus: 4, heart: -4, chem: -4 }, go: 'ch3_night_team' }
     ] }
   ],
   ch3_night_car: [
-    { n: '旁白', cls: 'sys', t: '车里很干净，没有任何多余的东西——除了音响，正在单曲循环一首儿歌。' },
-    { n: '莎莎', cls: 'me', t: '……这是什么？' },
-    { n: '大头', t: '决胜BGM。我从小听到大，一场没输过。' },
+    { n: '旁白', cls: 'sys', t: '我拉开后排车门，坐进去，戴上耳机。' },
+    { n: '大头', t: '……你把我当司机？' },
+    { n: '莎莎', cls: 'me', t: '顺路。' },
+    { n: '旁白', cls: 'sys', t: '车里很干净，除了音响在单曲循环一首儿歌。' },
+    { n: '莎莎', cls: 'me', t: '关掉。' },
+    { n: '大头', t: '这是决胜BGM。我从小听到大，一场没输过。' },
     { n: '莎莎', cls: 'me', t: '你男单连输四场。' },
-    { n: '大头', t: 'BGM 是那四场之后才换的。' },
-    { n: '大头', t: '你睡着也没关系。到楼下我叫你。' },
-    { n: '莎莎', cls: 'me', t: '我不睡。' },
-    { n: '旁白', cls: 'sys', t: '他笑了一下，把暖气调低，又把车开得很慢。' },
+    { n: '大头', t: '……那是BGM换之前。' },
+    { n: '旁白', cls: 'sys', t: '他没再说话，把车开得很慢。' },
     { n: '旁白', cls: 'sys', t: '到楼下，他没有下车，也没有问我家在几楼。' },
+    { n: '旁白', cls: 'sys', t: '我关门的时候，听见他在车里轻轻叹了口气。' },
+    { n: '莎莎', cls: 'me', t: '（不关我的事。）' },
     { go: 'ch3_intro' }
   ],
   ch3_night_team: [
@@ -253,7 +256,8 @@ const STORY = {
     { n: '大头', t: '标题就写我输，写她赢。热搜位置我买了。' },
     { n: '电话那头', cls: 'bad', t: '……少爷，这样对您名声不好。' },
     { n: '大头', t: '我要名声干什么。我要她赢的时候，全世界都看得见。' },
-    { n: '旁白', cls: 'sys', t: '我站在拐角，没有出去。', eff: { heart: 4, cp: 6 } },
+    { n: '旁白', cls: 'sys', t: '我站在拐角，没有出去。', eff: { focus: 2, heart: -2, cp: 6 } },
+    { n: '莎莎', cls: 'me', t: '被人这样「安排」，比输球还难受。' },
     { go: 'ch3_racket' }
   ],
   ch3_racket: [
@@ -283,7 +287,9 @@ const STORY = {
     { n: '莎莎', cls: 'me', t: '第一场混双，我们就是用这只拍子赢的。' },
     { n: '旁白', cls: 'sys', t: '走廊安静了。快门声一片。' },
     { n: '大头', t: '……你还记得。' },
-    { n: '莎莎', cls: 'me', t: '记得。所以，别认。' },
+    { n: '莎莎', cls: 'me', t: '我记得这只拍子。' },
+    { n: '莎莎', cls: 'me', t: '我不是替他说话。我是不想这项运动被人弄脏。' },
+    { n: '莎莎', cls: 'me', t: '所以，别认。' },
     { n: '大头', t: '不认，他们就会骂你。' },
     { n: '莎莎', cls: 'me', t: '那就让他们骂。我打球，不看评论。' },
     { choice: [
@@ -361,7 +367,7 @@ const STORY = {
     { n: '旁白', cls: 'sys', t: '他居然有点委屈。' },
     { choice: [
       { t: '替他解围：「让一让，我们要走了。」', cls: 'focus', eff: { focus: 6, heart: 4, chem: 4 }, go: 'ch4_fangirl_a' },
-      { t: '举起手机：「来，我给你拍张原图。」', cls: 'heart', eff: { heart: 8, chem: 6, cp: 3 }, go: 'ch4_fangirl_b' },
+      { t: '举起手机：「来，我给你拍张原图。」', cls: 'focus', eff: { focus: 2, heart: -2, chem: 4, cp: 3 }, go: 'ch4_fangirl_b' },
       { t: '站旁边看戏。', cls: 'focus', eff: { focus: 4, heart: 2, chem: 2 }, go: 'ch4_fangirl_c' }
     ] }
   ],
@@ -399,7 +405,7 @@ const STORY = {
   ch4_after: [
     { n: '旁白', cls: 'sys', t: '那晚的直播，被剪成了无数个版本。' },
     { n: '莎莎', cls: 'me', t: '我不知道他为什么要这样做。' },
-    { n: '旁白', cls: 'sys', t: '我只知道，从那天起，他总站在离我半步远的地方——像怕我跑，又像怕我不高兴。' },
+    { n: '旁白', cls: 'sys', t: '我只知道，从那天起，他总站在离我半步远的地方。像一堵墙，也像一道影子。' },
     { go: 'ch4_locker' }
   ],
   ch4_locker: [
@@ -411,11 +417,12 @@ const STORY = {
     { n: '旁白', cls: 'sys', t: '里面是一沓照片。全是我。训练、捡球、在场边喝水。每张背面都写着日期和一行小字。', img: 'assets/cg_stare.jpg', cap: ART.cg_stare[1] },
     { n: '莎莎', cls: 'me', t: '「今天第37次看你练球。」……「你笑了一次。」' },
     { n: '旁白', cls: 'sys', t: '最下面是一张门禁卡，和一张便签：「以后不用走侧门。」' },
-    { n: '旁白', cls: 'sys', t: '这不是礼物。这是通知。' },
+    { n: '旁白', cls: 'sys', t: '这不是礼物。这是通知。', eff: { heart: 6 } },
+    { n: '莎莎', cls: 'me', t: '那就把它当证据。' },
     { choice: [
-      { t: '收下球拍，照片和门禁卡原样放回。', cls: 'heart', eff: { heart: 8, chem: 8, cp: 4 }, go: 'ch5' },
-      { t: '只拿走照片：「这些我要销毁。」', cls: 'focus', eff: { focus: 9, heart: 2, chem: 2 }, go: 'ch5' },
-      { t: '整只包放回原处，一件不留。', cls: 'focus', eff: { focus: 6, heart: -4, chem: -6 }, go: 'ch5' }
+      { t: '把照片和门禁卡交给队里。', cls: 'focus', eff: { focus: 9, heart: -6, chem: -4 }, go: 'ch5' },
+      { t: '当面还给他：「再有下次，我报警。」', cls: 'focus', eff: { focus: 8, heart: -4, chem: -2 }, go: 'ch5' },
+      { t: '整只包扔进垃圾桶。', cls: 'focus', eff: { focus: 6, heart: -8, chem: -8 }, go: 'ch5' }
     ] }
   ],
 
@@ -440,8 +447,9 @@ const STORY = {
     { n: '大头', t: '赢了的话，采访用我的话筒。' },
     { n: '莎莎', cls: 'me', t: '先赢。' },
     { n: '大头', t: '赢了的话，还有一件事。' },
-    { n: '莎莎', cls: 'me', t: '赢球是我自己的事。' },
-    { n: '大头', t: '那我就当你答应了。' },
+    { n: '莎莎', cls: 'me', t: '赢了也跟你没关系。' },
+    { n: '大头', t: '……那我就当你答应了。' },
+    { n: '莎莎', cls: 'me', t: '你当我什么都没说。' },
     { match: 'm3', winGo: 'ch5_replay', loseGo: 'ch5_lose' }
   ],
   ch5_replay: [
@@ -450,11 +458,12 @@ const STORY = {
   ch5_win: [
     { n: '旁白', cls: 'sys', t: '大屏上的回放停了。全场安静了半秒。' },
     { n: '旁白', cls: 'sys', t: '然后声音才涌上来。', img: 'assets/cg_trophy.jpg', cap: ART.cg_trophy[1] },
-    { n: '旁白', cls: 'sys', t: '我赢了。或者，我们赢了。' },
-    { n: '旁白', cls: 'sys', t: '他第一个冲过来，手抬到一半，停在我背后，没敢真的抱下去。' },
+    { n: '旁白', cls: 'sys', t: '我赢了。' },
+    { n: '旁白', cls: 'sys', t: '他冲过来，手抬到一半，停在我背后，没敢真的抱下去。' },
     { n: '大头', t: '你答应我的事。' },
-    { n: '莎莎', cls: 'me', t: '先赢球。' },
-    { n: '大头', t: '现在赢了。' },
+    { n: '莎莎', cls: 'me', t: '我没答应过任何事。' },
+    { n: '大头', t: '……那我现在问。' },
+    { n: '莎莎', cls: 'me', t: '别问。去领奖。' },
     { go: 'ch5_dad' }
   ],
   ch5_lose: [
@@ -468,7 +477,8 @@ const STORY = {
     { n: '莎莎', cls: 'me', t: '别买。' },
     { n: '旁白', cls: 'sys', t: '他看了我很久。' },
     { n: '大头', t: '……好。' },
-    { n: '旁白', cls: 'sys', t: '他没有再说话，只是把我的手按在球拍上，握了很久。' },
+    { n: '旁白', cls: 'sys', t: '他没有碰我，只是把手收了回去。' },
+    { n: '莎莎', cls: 'me', t: '（这次，他总算懂了点分寸。）' },
     { go: 'ch5_dad' }
   ],
   ch5_dad: [
@@ -478,13 +488,15 @@ const STORY = {
     { n: '大头', t: '爸，我的搭档是世界第一。您的股份今年涨了几个点？' },
     { n: '西装男人', cls: 'bad', t: '她？她也配进我们家的门——' },
     { n: '大头', t: '把「配」字咽回去。' },
-    { n: '旁白', cls: 'sys', t: '那是我第一次听见，他不让任何人把一句话说完。' },
-    { n: '旁白', cls: 'sys', t: '也是我第一次看见，他不会笑的样子。' },
+    { n: '莎莎', cls: 'me', t: '叔叔，我从没打算进你们家的门。' },
+    { n: '莎莎', cls: 'me', t: '我进的是决赛场。' },
+    { n: '旁白', cls: 'sys', t: '那是我第一次看见，一个生意人被人堵得说不出话。' },
+    { n: '旁白', cls: 'sys', t: '而他站在旁边，从头到尾没有笑。' },
     { n: '西装男人', cls: 'bad', t: '……你会后悔的。' },
     { n: '旁白', cls: 'sys', t: '他走了。走廊安静下来，只剩大头攥着拍柄的手，指节发白。' },
     { choice: [
-      { t: '问他：「刚才那个人是谁？」', cls: 'focus', eff: { focus: 4, heart: 4 }, go: 'ch5_dad_a' },
-      { t: '拽他袖子：「走，加练。」', cls: 'heart', eff: { heart: 8, chem: 5 }, go: 'ch5_dad_b' }
+      { t: '问他：「刚才那个人是谁？」', cls: 'focus', eff: { focus: 4, heart: 2 }, go: 'ch5_dad_a' },
+      { t: '「别理他，去领奖。」', cls: 'focus', eff: { focus: 6, heart: -2, chem: 3 }, go: 'ch5_dad_b' }
     ] }
   ],
   ch5_dad_a: [
@@ -493,8 +505,8 @@ const STORY = {
     { go: 'ch5_press' }
   ],
   ch5_dad_b: [
-    { n: '大头', t: '加练？现在？刚打完决赛。' },
-    { n: '莎莎', cls: 'me', t: '现在。' },
+    { n: '大头', t: '……你不问他是谁？' },
+    { n: '莎莎', cls: 'me', t: '不重要。奖台在等你。' },
     { n: '大头', t: '……好。' },
     { n: '旁白', cls: 'sys', t: '他愣了愣，那个笑又回来了。像什么都没发生过——只有攥拍子的手，慢慢松开了。' },
     { go: 'ch5_press' }
@@ -504,9 +516,9 @@ const STORY = {
     { n: '旁白', cls: 'sys', t: '混采区，无数话筒伸过来。大头站在我左边，手里握着那支熟悉的麦。', img: 'assets/cg_mic.jpg', cap: ART.cg_mic[1] },
     { n: '记者', cls: 'bad', t: '最后一个问题——你们，到底是什么关系？' },
     { choice: [
-      { t: '接过他的话筒：「搭档。」', cls: 'heart', eff: { heart: 10, cp: 10 }, go: 'finale' },
-      { t: '把话筒推回去：「下一个问题。」', cls: 'focus', eff: { focus: 10, heart: -5 }, go: 'finale' },
-      { t: '看向他：「你自己说。」', cls: 'heart', eff: { heart: 15, chem: 10 }, go: 'finale' }
+      { t: '「搭档。下一个问题。」', cls: 'focus', eff: { focus: 6, heart: -2, cp: 6 }, go: 'finale' },
+      { t: '把话筒推回去：「今天只谈球。」', cls: 'focus', eff: { focus: 10, heart: -5 }, go: 'finale' },
+      { t: '看向他：「你自己说。」', cls: 'focus', eff: { focus: 2, heart: 4, chem: 4 }, go: 'finale' }
     ] }
   ],
   finale: [{ end: true }]
@@ -693,7 +705,7 @@ function showChoices(list) {
     btn.className = 'choice ' + (c.cls || '');
     const effTxt = Object.entries(c.eff || {})
       .filter(([k, v]) => v)
-      .map(([k, v]) => ({ focus: '专注', heart: '心动', chem: '默契', cp: 'CP热度' }[k] + (v > 0 ? '+' : '') + v))
+      .map(([k, v]) => ({ focus: '专注', heart: '纠缠', chem: '默契', cp: 'CP热度' }[k] + (v > 0 ? '+' : '') + v))
       .join(' · ');
     btn.innerHTML = `${c.t}<span class="eff">0${i + 1}${effTxt ? ' · ' + effTxt : ''}</span>`;
     btn.addEventListener('click', () => {
@@ -709,7 +721,7 @@ function showChoices(list) {
 }
 
 function applyEff(eff, feedback) {
-  const names = { focus: '专注', heart: '心动', chem: '默契', cp: 'CP热度' };
+  const names = { focus: '专注', heart: '纠缠', chem: '默契', cp: 'CP热度' };
   let parts = [];
   Object.entries(eff).forEach(([k, v]) => {
     if (!(k in S) || !v) return;
@@ -1457,28 +1469,28 @@ document.addEventListener('visibilitychange', () => {
 function showEnding(force) {
   let id = force;
   if (!id) {
-    if (S.heart >= 55 && S.chem >= 45 && S.finalWin) id = 'cp';
-    else if (S.heart >= 55 && (S.chem < 45 || !S.finalWin)) id = 'control';
+    if (S.finalWin && S.focus >= 60) id = 'solo';
+    else if (S.heart >= 12) id = 'control';
     else id = 'focus';
   }
   const END = {
     focus: {
-      kicker: 'FOCUS END · 一个人的球台',
+      kicker: 'NORMAL END · 一个人的球台',
       title: '她只看向球台',
       bg: 'assets/bg_training.jpg',
-      text: '最后一场球结束，我收拾好球拍，一个人走回通道。\n有记者喊：「看这边，和大头合个影！」\n我没有回头。\n\n第二天早上六点四十，训练馆的灯照常亮起。\n球台另一头，放着一只限量的包，和一张字条：\n「今天的球，也很好看。」\n\n我没有拆那张字条。\n我只是把球抛起来，发了第一个球。\n\n我的生活里，还有下一个球。'
+      text: '最后一场球结束，我收拾好球拍，一个人走回通道。\n有记者喊：「看这边，和大头合个影！」\n我没有回头。\n\n第二天早上六点四十，训练馆的灯还是我先开。\n球台另一头放着一只限量的包，和一张字条：\n「今天的球，也很好看。」\n\n我把包和字条一起送到了失物招领处。\n然后抛球，发球。\n\n我的生活里，还有下一个球。'
     },
-    cp: {
-      kicker: 'LOVE END · 杀头CP官宣',
-      title: '杀头CP，官宣',
-      bg: 'assets/cg_rooftop.jpg',
-      text: '我把话筒接过来，先说了一句：「以后关于我的问题，我自己答。」\n他愣了一下，没抢。\n\n「她是我搭档。」他停了一下，看着镜头，「也是我在追的人。」\n\n我想踢他，脚抬起来，最后只是踩了一下他的鞋。\n热搜炸了三天。梦女脱粉，CP粉过年。\n\n后来我才知道，那几天的热搜有一半是他买的。\n我让他全退了。他没争，只说：「那你以后自己上。」\n\n第四天，混采区的所有话筒都换成了同一款——\n手柄上刻着我的名字。\n记者问是不是他买的。\n他笑：「她只拿我的。」\n\n（他还是那个病娇。只是从那天起，他学会了先问我。）'
+    solo: {
+      kicker: 'TRUE END · 独自美丽',
+      title: '她不需要被谁写进故事',
+      bg: 'assets/cg_trophy.jpg',
+      text: '最后一分落地。我先看记分牌，不看台。\n\n混采区，话筒递过来：「和大头……？」\n「下一个问题。」\n「那你们——」\n「我说了，下一个问题。」\n\n那天晚上，热搜挂着「莎莎拒绝回应」「杀头CP 疑似BE」。\n我关了手机，睡了十个小时。\n\n第二天六点四十，训练馆的灯还是我先开。\n球台另一头没有人，也不需要有人。\n\n奖杯上刻的是我的名字。\n故事，也是我自己写的。'
     },
     control: {
       kicker: 'BAD END · 被接管的声音',
       title: '被接管的声音',
       bg: 'assets/cg_stare.jpg',
-      text: '我输了。或者，我赢了，却什么都没说出口。\n\n混采区，话筒一支支递过来。他挡在我前面，替我把所有问题都答了。\n「她累了。」\n「她今天不想说。」\n「有什么事冲我。」\n\n我张了张嘴，发现没有人再看我的嘴型。\n\n回到更衣室，我的球拍已经被换成了他买的那一把。\n凳子上的照片和门禁卡，也不见了。\n手机亮起：「你去哪，我都知道。」\n「别怕。我只是想让你，只看着我。」\n\n镜头慢慢推近。他的眼睛里，没有球台。'
+      text: '我输了。或者，我赢了，却什么都没说出口。\n\n混采区，话筒一支支递到他手里。\n「她累了。」\n「她今天不想说。」\n「有什么事冲我。」\n\n我张了张嘴，发现没有人再看我的嘴型。\n\n回到更衣室，我的球拍被换成了他买的那一把。\n凳子上那沓照片和门禁卡，也不见了。\n手机亮起：「你去哪，我都知道。」\n「别怕。我只是想让你，只看着我。」\n\n我盯着那行字看了很久。\n然后拿起自己的旧拍，走出那扇门。\n\n「你去哪？」\n「去打球。」\n\n他的消息停在屏幕上，我没再回。'
     }
   };
   const e = END[id] || END.focus;
@@ -1489,7 +1501,7 @@ function showEnding(force) {
   $('#eText').textContent = e.text;
   $('#eStats').innerHTML = `
     <div>专注<b>${Math.round(S.focus)}</b></div>
-    <div>心动<b>${Math.round(S.heart)}</b></div>
+    <div>纠缠<b>${Math.round(S.heart)}</b></div>
     <div>默契<b>${Math.round(S.chem)}</b></div>
     <div>混双胜场<b>${S.matchWins}</b></div>
     <div>CP热度<b>${Math.round(S.cp)}</b></div>`;
@@ -1556,11 +1568,12 @@ function refreshTitle() {
   $('#btnContinue').style.display = sv ? '' : 'none';
 }
 
-/* 调试：?ending=focus|cp|control 直接预览结局 */
+/* 调试：?ending=focus|solo|control 直接预览结局 */
 const FORCE_END = new URLSearchParams(location.search).get('ending');
 if (FORCE_END) {
-  S = { focus: 70, heart: FORCE_END === 'cp' ? 72 : FORCE_END === 'control' ? 66 : 30, chem: FORCE_END === 'cp' ? 60 : 30, cp: 40, matchWins: 2, finalWin: FORCE_END !== 'control' };
-  showEnding(FORCE_END);
+  const id = FORCE_END === 'cp' ? 'solo' : FORCE_END;
+  S = { focus: 80, heart: id === 'control' ? 66 : 10, chem: 60, cp: 40, matchWins: 2, finalWin: id !== 'control' };
+  showEnding(id);
 } else {
   refreshTitle();
 }
