@@ -72,6 +72,9 @@ const ART = {
   cg_datou_stand: ['assets/cg_datou_stand.jpg', '男单决赛 · 他坐在空看台'],
   cg_sasa_night: ['assets/cg_sasa_night.jpg', '决赛前夜 · 十一点的球馆'],
   cg_net: ['assets/cg_net.jpg', '赛点 · 球停在网前'],
+  cg_legs_datou: ['assets/cg_legs_datou.jpg', '训练馆长椅 · 没有训练痕迹的腿'],
+  cg_legs_shasha: ['assets/cg_legs_shasha.jpg', '球台边 · 训练留下的痕迹'],
+  cg_legs_compare: ['assets/cg_legs_compare.jpg', '热搜图 · 漫画腿 VS 训练腿'],
   cg_racket_broken: ['assets/cg_racket_broken.jpg', '更衣室 · 被踩断的球拍'],
   cg_datou_broken: ['assets/cg_datou_broken.jpg', '空场馆 · 他坐了很久'],
   cg_phone_hate: ['assets/cg_phone_hate.jpg', '热搜 · 全是骂他的'],
@@ -320,21 +323,44 @@ const STORY = {
     { n: '大头', t: '不认，他们就会骂你。' },
     { n: '莎莎', cls: 'me', t: '那就让他们骂。我打球，不看评论。' },
     { choice: [
-      { t: '「明天六点，用我的备用拍。」', cls: 'heart', eff: { heart: 8, chem: 6, cp: 2 }, go: 'ch3_choice' },
-      { t: '「查监控，我陪你。」', cls: 'focus', eff: { focus: 8, heart: 4, chem: 4 }, go: 'ch3_choice' },
-      { t: '「拍子的事，你自己处理。」', cls: 'focus', eff: { focus: 4, heart: -8, chem: -6 }, go: 'ch3_choice_bad' }
+      { t: '「明天六点，用我的备用拍。」', cls: 'focus', eff: { focus: 4, heart: -3, chem: 6, cp: 2 }, go: 'ch3_train' },
+      { t: '「查监控，我陪你。」', cls: 'focus', eff: { focus: 8, heart: 4, chem: 4 }, go: 'ch3_train' },
+      { t: '「拍子的事，你自己处理。」', cls: 'focus', eff: { focus: 4, heart: -8, chem: -6 }, go: 'ch3_train' }
     ] }
   ],
-  ch3_choice: [
-    { n: '大头', t: '好。明天六点，我订了球台。' },
-    { n: '旁白', cls: 'sys', t: '他走的时候，把那只限量的包忘在了椅子上。包里露出半盒全新球。' },
-    { go: 'phone2' }
-  ],
-  ch3_choice_bad: [
-    { n: '旁白', cls: 'sys', t: '他愣了两秒，还是笑。' },
-    { n: '大头', t: '好。那我远一点。' },
-    { n: '旁白', cls: 'sys', t: '他退后一步，又退后一步，直到退进走廊的阴影里——还在看我。', img: 'assets/cg_stare.jpg', cap: ART.cg_stare[1] },
-    { go: 'phone2' }
+  ch3_train: [
+    { bg: 'assets/bg_training.jpg', chap: ['第三章 · 断拍', 'SIX A.M.'] },
+    { n: '旁白', cls: 'sys', t: '六点整，球台对面是空的。我以为他不会来。' },
+    { n: '旁白', cls: 'sys', t: '六点零五，门被推开。他跑进来，头发都没梳。' },
+    { n: '旁白', cls: 'sys', t: '跑了两组步法，他就扶着球台弯下腰，像一条被捞上来的鱼。' },
+    { n: '大头', t: '……我腿抽筋了。' },
+    { n: '莎莎', cls: 'me', t: '你才跑了八分钟。' },
+    { n: '大头', t: '八分钟？我感觉过了八年。' },
+    { n: '旁白', cls: 'sys', t: '他坐在地上，短裤下面露出一双又白又直的长腿。', img: 'assets/cg_legs_datou.jpg', cap: ART.cg_legs_datou[1] },
+    { n: '旁白', cls: 'sys', t: '没有肌肉，没有晒痕，没有一块伤。粉丝以前管这个叫「漫画腿」。' },
+    { n: '旁白', cls: 'sys', t: '而我的腿，小腿外侧是常年蹬地蹬出来的硬块，膝盖上贴着肌贴，脚踝一圈旧晒痕。', img: 'assets/cg_legs_shasha.jpg', cap: ART.cg_legs_shasha[1] },
+    { n: '大头', t: '再来一组。' },
+    { n: '旁白', cls: 'sys', t: '他站起来，腿在抖。第四步就跪下了。' },
+    { n: '大头', t: '我从小没吃过苦。' },
+    { n: '莎莎', cls: 'me', t: '那就别练了。' },
+    { n: '大头', t: '不行。我想赢。' },
+    { n: '莎莎', cls: 'me', t: '想赢和能赢，中间隔着十年。' },
+    { n: '旁白', cls: 'sys', t: '他坐在地上，没有说话。汗把额前的头发全打湿了。' },
+    { n: '旁白', cls: 'sys', t: '练到七点，他把那只限量的包忘在了球台上。包里露出半盒全新球。' },
+    { n: '旁白', cls: 'sys', t: '我拎起来，又放回了原处。' },
+    { n: '旁白', cls: 'sys', t: '当天晚上，有人把我们俩的训练照拼在一起，挂上了热搜。', img: 'assets/cg_legs_compare.jpg', cap: ART.cg_legs_compare[1] },
+    { n: '旁白', cls: 'sys', t: '左边写「漫画腿」，右边写「训练腿」。' },
+    { n: '旁白', cls: 'sys', t: '评论说：哥哥的腿比女生的还好看。莎莎那腿也太粗了。' },
+    { n: '大头', t: '……这些人有病吧。' },
+    { n: '莎莎', cls: 'me', t: '她们说得没错。我的腿是粗。' },
+    { n: '莎莎', cls: 'me', t: '粗到一场球能多跑三百米。' },
+    { n: '旁白', cls: 'sys', t: '我把手机倒扣在球台上。' },
+    { n: '莎莎', cls: 'me', t: '腿好看，接不到球，有什么用。' },
+    { choice: [
+      { t: '发一张训练照：不P图，不修腿。', cls: 'focus', eff: { focus: 8, cp: 2 }, go: 'phone2' },
+      { t: '不回，继续练发球。', cls: 'focus', eff: { focus: 10 }, go: 'phone2' },
+      { t: '回一句：「腿粗，能赢。」', cls: 'focus', eff: { focus: 6, cp: 6 }, go: 'phone2' }
+    ] }
   ],
 
   /* ---------- 社媒二 ---------- */
@@ -601,6 +627,10 @@ const PHONES = {
         t: '不是说他不行，是他真的……给莎莎添麻烦了。', m: '赞 4.6万 · 回复 8,901' },
       { u: '莎莎加油', av: '莎', avc: 'b', time: '20:40', type: 'love',
         t: '赛后她扶着球台喘了半分钟才直起腰。心疼死了，别让她一个人打三个了。', m: '赞 7.2万 · 回复 1.4万' },
+      { u: '腿精鉴定所', av: '腿', avc: '', time: '21:12', type: 'hot', img: 'assets/cg_legs_compare.jpg',
+        t: '#漫画腿VS训练腿# 哥哥这腿，女生看了都自卑。莎莎那也叫腿？', m: '#漫画腿VS训练腿 5.6亿阅读 · 讨论 73万' },
+      { u: '练球的人', av: '练', avc: 'b', time: '21:19', type: 'normal',
+        t: '那条「粗腿」上有肌贴、有晒痕、有旧伤。那是她跑了十年才有的腿。', m: '赞 12万 · 回复 2.1万' },
       { u: '大头的球拍', av: '粉', avc: 'g', time: '21:02', type: 'love',
         t: '别骂了。哥哥刚在粉丝群说：谁再骂她，我拉黑谁。', m: '赞 23万 · 回复 18万' },
       { u: '大头全国后援会', av: '后', avc: 'g', time: '20:58', type: 'love',
@@ -823,6 +853,7 @@ function showPhone(st) {
         <span class="pv">${p.time}</span>
       </div>
       <p class="pt">${p.t}</p>
+      ${p.img ? `<img class="pimg" src="${p.img}" alt="">` : ''}
       <div class="pm"><span>${p.m}</span></div>
     </div>`).join('');
   feed.scrollTop = 0;
