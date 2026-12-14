@@ -93,6 +93,9 @@ const STORY = {
     { n: '大头', t: '那我打飞给你看？' },
     { n: '莎莎', cls: 'me', t: '你为什么每天都来这么早？' },
     { n: '大头', t: '因为你会来。' },
+    { n: '旁白', cls: 'sys', t: '说完，他把那只全球三只的限量包垫在屁股底下，坐下了。' },
+    { n: '莎莎', cls: 'me', t: '……你坐包上？' },
+    { n: '大头', t: '它防水。你们的长凳不行。' },
     { n: '教练', cls: 'bad', t: '都过来。今天混双模拟赛，对手是香港组合。莎莎，盯住他接球。大头，你别抢她的球。' },
     { n: '大头', t: '我什么时候抢过——（被教练看一眼）……好吧，偶尔。' },
     { choice: [
@@ -110,7 +113,7 @@ const STORY = {
   ],
   ch1: [
     { bg: 'assets/bg_training.jpg', chap: ['第一章 · 混双模拟赛', 'MIXED DOUBLES · GAME 1'] },
-    { n: '旁白', cls: 'sys', t: '先到七分。我尽量不看场边那块写着他名字的灯牌。' },
+    { n: '旁白', cls: 'sys', t: '先到五分。我尽量不看场边那块写着他名字的灯牌。' },
     { n: '莎莎', cls: 'me', t: '发球之前，我只看球。' },
     { match: 'm1', go: 'ch1_after' }
   ],
@@ -125,6 +128,9 @@ const STORY = {
     { n: '大头', t: '磨手。我戴着手套缠的。' },
     { n: '莎莎', cls: 'me', t: '下次先问我。' },
     { n: '大头', t: '……好。', eff: { chem: 2 } },
+    { n: '旁白', cls: 'sys', t: '局间休息，他偷偷学我的甩腕发球。球没发出去，拍子飞了。' },
+    { n: '大头', t: '拍子质量问题。' },
+    { n: '莎莎', cls: 'me', t: '拍子没问题。' },
     { go: 'ch2' }
   ],
 
@@ -143,6 +149,8 @@ const STORY = {
     { n: '大头', t: '用这个。这个收音好。', img: 'assets/cg_mic.jpg', cap: ART.cg_mic[1] },
     { n: '记者', cls: 'bad', t: '……这是您自己的话筒。' },
     { n: '大头', t: '对。她只拿我的。' },
+    { n: '记者', cls: 'bad', t: '请问……您那边的包，是品牌赞助吗？' },
+    { n: '大头', t: '我爸赞助的。' },
     { n: '旁白', cls: 'sys', t: '周围安静了一秒。快门声像下雨。' },
     { n: '旁白', cls: 'sys', t: '后来我才知道，那天混采区一半的机位，都是他家投的。' },
     { choice: [
@@ -200,7 +208,11 @@ const STORY = {
     ] }
   ],
   ch3_night_car: [
-    { n: '旁白', cls: 'sys', t: '车里很干净，没有任何多余的东西。' },
+    { n: '旁白', cls: 'sys', t: '车里很干净，没有任何多余的东西——除了音响，正在单曲循环一首儿歌。' },
+    { n: '莎莎', cls: 'me', t: '……这是什么？' },
+    { n: '大头', t: '决胜BGM。我从小听到大，一场没输过。' },
+    { n: '莎莎', cls: 'me', t: '你男单连输四场。' },
+    { n: '大头', t: 'BGM 是那四场之后才换的。' },
     { n: '大头', t: '你睡着也没关系。到楼下我叫你。' },
     { n: '莎莎', cls: 'me', t: '我不睡。' },
     { n: '旁白', cls: 'sys', t: '他笑了一下，把暖气调低，又把车开得很慢。' },
@@ -276,7 +288,7 @@ const STORY = {
     { n: '大头', t: '骂我可以。骂她，不行。', img: 'assets/cg_datou.jpg', cap: ART.cg_datou[1] },
     { n: '旁白', cls: 'sys', t: '他把手机举起来，开了直播。镜头里，他没有笑。', img: 'media/photo_b.jpg', cap: ART.photo_b[1] },
     { n: '莎莎', cls: 'me', t: '你干什么？' },
-    { n: '大头', t: '留证。' },
+    { n: '大头', t: '留证。骂人的，律师函包邮。' },
     { choice: [
       { t: '躲到他身后。', cls: 'heart', eff: { heart: 10, chem: 8 }, go: 'ch4_after' },
       { t: '自己站出来：「让开。」', cls: 'focus', eff: { focus: 10, heart: 3 }, go: 'ch4_after' },
@@ -324,10 +336,19 @@ const STORY = {
   ch5: [
     { bg: 'assets/bg_arena.jpg', chap: ['第五章 · 决赛夜', 'THE FINAL'] },
     { n: '旁白', cls: 'sys', t: '决赛日。更衣室那只包的事，我们谁都没有再提。' },
-    { n: '旁白', cls: 'sys', t: '混双决赛。先到十一分，还得领先两分。对面是日本组合。' },
-    { n: '教练', cls: 'bad', t: '莎莎，今天只看球。大头——别抢。' },
-    { n: '大头', t: '我尽量。' },
-    { n: '莎莎', cls: 'me', t: '你每次都这么说。' },
+    { n: '旁白', cls: 'sys', t: '混双决赛。先到五分，还得领先两分。对面是日本组合。' },
+    { n: '旁白', cls: 'sys', t: '赛前发布会，日本组合放话：「中国组合？一个只会赢，一个只会输，挺配的。」' },
+    { n: '大头', t: '他们说错了一半。我不只会输，我还会抢她的球。' },
+    { n: '教练', cls: 'bad', t: '别贫。暂停时听我的：莎莎打斜线，大头——你就站住，别动。' },
+    { n: '大头', t: '这个战术我熟。闭着眼都会。' },
+    { choice: [
+      { t: '「输了球，我请全队吃饭。」', cls: 'focus', eff: { focus: 6, chem: 4 }, go: 'ch5b' },
+      { t: '「大头，你负责帅。」', cls: 'heart', eff: { heart: 8, chem: 2 }, go: 'ch5b' },
+      { t: '「把你的包押上，赢了归我。」', cls: 'heart', eff: { heart: 6, cp: 5, chem: 3 }, go: 'ch5b' }
+    ] }
+  ],
+  ch5b: [
+    { n: '旁白', cls: 'sys', t: '他笑出声，被教练瞪了一眼，又憋了回去。' },
     { n: '旁白', cls: 'sys', t: '入场通道里，他忽然凑近，替我理了一下号码布的边角。', img: 'assets/cg_duo.jpg', cap: ART.cg_duo[1] },
     { n: '大头', t: '赢了的话，采访用我的话筒。' },
     { n: '莎莎', cls: 'me', t: '先赢。' },
@@ -344,18 +365,48 @@ const STORY = {
     { n: '大头', t: '你答应我的事。' },
     { n: '莎莎', cls: 'me', t: '先赢球。' },
     { n: '大头', t: '现在赢了。' },
-    { go: 'ch5_press' }
+    { go: 'ch5_dad' }
   ],
   ch5_lose: [
-    { n: '旁白', cls: 'sys', t: '决胜局，9比11。我们输了。' },
+    { n: '旁白', cls: 'sys', t: '决胜局，4比6。我们输了。' },
     { n: '旁白', cls: 'sys', t: '球落在地上，滚到挡板下面，停了。' },
     { n: '大头', t: '对不起。' },
     { n: '莎莎', cls: 'me', t: '比赛就是这样。' },
+    { n: '大头', t: '我本来准备了三套庆祝方案。' },
+    { n: '莎莎', cls: 'me', t: '留着，下次用。' },
     { n: '大头', t: '输球的事我来处理。明天，不会有人写你。' },
     { n: '莎莎', cls: 'me', t: '别买。' },
     { n: '旁白', cls: 'sys', t: '他看了我很久。' },
     { n: '大头', t: '……好。' },
     { n: '旁白', cls: 'sys', t: '他没有再说话，只是把我的手按在球拍上，握了很久。' },
+    { go: 'ch5_dad' }
+  ],
+  ch5_dad: [
+    { bg: 'assets/bg_city.jpg' },
+    { n: '旁白', cls: 'sys', t: '通道尽头，站着一个穿西装的男人。西装很贵，脸色很差。' },
+    { n: '西装男人', cls: 'bad', t: '跟我回家，接班。打球是玩具，你玩够了没有？' },
+    { n: '大头', t: '爸，我的搭档是世界第一。您的股份今年涨了几个点？' },
+    { n: '西装男人', cls: 'bad', t: '她？她也配进我们家的门——' },
+    { n: '大头', t: '把「配」字咽回去。' },
+    { n: '旁白', cls: 'sys', t: '那是我第一次听见，他不让任何人把一句话说完。' },
+    { n: '旁白', cls: 'sys', t: '也是我第一次看见，他不会笑的样子。' },
+    { n: '西装男人', cls: 'bad', t: '……你会后悔的。' },
+    { n: '旁白', cls: 'sys', t: '他走了。走廊安静下来，只剩大头攥着拍柄的手，指节发白。' },
+    { choice: [
+      { t: '问他：「刚才那个人是谁？」', cls: 'focus', eff: { focus: 4, heart: 4 }, go: 'ch5_dad_a' },
+      { t: '拽他袖子：「走，加练。」', cls: 'heart', eff: { heart: 8, chem: 5 }, go: 'ch5_dad_b' }
+    ] }
+  ],
+  ch5_dad_a: [
+    { n: '大头', t: '我爸。以后……应该不会来了。' },
+    { n: '莎莎', cls: 'me', t: '嗯。采访还等着，走吧。' },
+    { go: 'ch5_press' }
+  ],
+  ch5_dad_b: [
+    { n: '大头', t: '加练？现在？刚打完决赛。' },
+    { n: '莎莎', cls: 'me', t: '现在。' },
+    { n: '大头', t: '……好。' },
+    { n: '旁白', cls: 'sys', t: '他愣了愣，那个笑又回来了。像什么都没发生过——只有攥拍子的手，慢慢松开了。' },
     { go: 'ch5_press' }
   ],
   ch5_press: [
@@ -415,9 +466,9 @@ const PHONES = {
 
 /* ================= 比赛配置 ================= */
 const MATCHES = {
-  m1: { name: '混双模拟赛', sub: 'VS 香港组合 · 7分制', target: 7, speed: 0.40, error: 0.30, doubles: true, qteFirst: 6 },
-  m2: { name: '女单决赛', sub: 'VS 队友小顾 · 7分制', target: 7, speed: 0.50, error: 0.25, doubles: false, qteFirst: 9 },
-  m3: { name: '混双决赛', sub: 'VS 日本组合 · 11分制', target: 11, speed: 0.60, error: 0.19, doubles: true, qteFirst: 7 }
+  m1: { name: '混双模拟赛', sub: 'VS 香港组合 · 5分制', target: 5, speed: 0.40, error: 0.30, doubles: true, qteFirst: 4 },
+  m2: { name: '女单决赛', sub: 'VS 队友小顾 · 5分制', target: 5, speed: 0.50, error: 0.25, doubles: false, qteFirst: 6 },
+  m3: { name: '混双决赛', sub: 'VS 日本组合 · 5分制', target: 5, speed: 0.60, error: 0.19, doubles: true, qteFirst: 5 }
 };
 
 /* ================= 剧情运行时 ================= */
@@ -854,6 +905,10 @@ function updateMatch(dt) {
   if (m.state === 'qte') {
     m.qteT -= dt;
     $('#qb').style.width = Math.max(0, (m.qteT / m.qteTotal) * 100) + '%';
+    if (m.qte.flash) {
+      m.flashT -= dt;
+      if (m.flashT <= 0) { m.flashT = 0.32; whiteFlash(); }
+    }
     if (m.qteT <= 0) resolveQTE(false);
     return;
   }
@@ -883,6 +938,16 @@ function updateMatch(dt) {
   if (b.x < m.left + m.r) { b.x = m.left + m.r; b.vx = Math.abs(b.vx); }
   if (b.x > m.right - m.r) { b.x = m.right - m.r; b.vx = -Math.abs(b.vx); }
 
+  // 大头救球：玩家够不着的球，搭档真的去接（修：他的拍子现在接得到球）
+  if (m.cfg.doubles && b.vy > 0 && m.hitCd <= 0 &&
+      b.y > m.netY + 40 && b.y < m.ppY - 8) {
+    const d = m.dp;
+    const dw = Math.max(58, m.pp.w * 0.82);
+    if (Math.abs(b.x - m.pp.x) > m.pp.w / 2 + m.r * 1.4 &&
+        Math.abs(b.x - d.x) < dw / 2 + m.r * 1.6) {
+      datouHit();
+    }
+  }
   // 玩家击球
   if (b.vy > 0 && m.hitCd <= 0 &&
       b.y + m.r >= m.ppY && b.y - m.r < m.ppY + 18 &&
@@ -942,6 +1007,40 @@ function hitBall(who) {
   }
 }
 
+/* ---------- 大头救球 ---------- */
+function datouHit() {
+  const m = M, b = m.ball, d = m.dp;
+  m.hitCd = 0.12;
+  m.whiff = false;
+  d.lunge = 0.6;
+  const dw = Math.max(58, m.pp.w * 0.82);
+  if (Math.random() < 0.78) {
+    // 救球成功：从大头的拍位回击
+    const sp0 = Math.hypot(b.vx, b.vy);
+    const speed = clamp(sp0 * 1.03, m.base * 0.75, m.base * 1.85) * m.speedMult;
+    m.rally += 1;
+    updateRally();
+    beep(640 + Math.random() * 120, 0.03, 0.03);
+    const off = clamp((b.x - d.x) / (dw / 2), -1, 1);
+    let vx = clamp(off * speed * 0.55, -speed * 0.8, speed * 0.8);
+    b.vx = vx;
+    b.vy = -Math.sqrt(Math.max(1, speed * speed - vx * vx));
+    b.y = d.y - m.r;
+    b.trail = [];
+    S.chem = clamp(S.chem + 1, 0, 100);
+    toast('大头一个箭步，把这球救了回来！');
+  } else {
+    // 手滑打飞
+    const sp = m.base * 0.9;
+    b.vx = (Math.random() < 0.5 ? -1 : 1) * sp * 0.85;
+    b.vy = -sp * 0.4;
+    b.y = d.y - m.r;
+    b.trail = [];
+    beep(300, 0.06, 0.03);
+    toast('大头手一滑，球朝着奇怪的方向飞了出去……');
+  }
+}
+
 /* ---------- 大头干扰 ---------- */
 function updateDatou(dt) {
   const m = M;
@@ -949,13 +1048,18 @@ function updateDatou(dt) {
   const d = m.dp;
   d.lunge = Math.max(0, d.lunge - dt * 2.4);
   const inPlay = m.state === 'rally' || m.state === 'qte';
+  // 纵向跟球：在下半场活动，像真的在跑位接球
+  let ty = m.ppY + 42;
+  if (inPlay) ty = clamp(m.ball.y, m.netY + 40, m.ppY - 18);
+  d.y += clamp(ty - d.y, -m.H * 1.7 * dt, m.H * 1.7 * dt);
+  d.y = clamp(d.y - d.lunge * 22, m.netY + 36, m.ppY + 42);
+  // 横向追球（追得准，救得到球）
   let tx = m.pp.x + (m.pp.x > m.W / 2 ? -1 : 1) * 96;
-  if (inPlay) tx = m.ball.x + Math.sin(performance.now() / 480) * 26 + 18;
+  if (inPlay) tx = m.ball.x + Math.sin(performance.now() / 480) * 10;
   if (m.state === 'qte' && m.qte && m.qte.steal) tx = m.ball.x;
-  const spd = m.W * 0.9;
+  const spd = m.W * 1.15;
   d.x += clamp(tx - d.x, -spd * dt, spd * dt);
   d.x = clamp(d.x, m.left + 70, m.right - 70);
-  d.y = m.ppY + 42 - d.lunge * 22;
 
   if (m.state === 'rally' && !m.qte) {
     d.cd -= dt;
@@ -1012,24 +1116,38 @@ const DISTRACTIONS = [
 function triggerQTE() {
   const m = M;
   const steal = m.cfg.doubles && Math.random() < 0.62;
+  const flash = !steal && Math.random() < 0.45;
   m.state = 'qte';
-  m.qte = { steal };
+  m.qte = { steal, flash };
   m.qteTotal = steal ? 3.2 : 2.8;
   m.qteT = m.qteTotal;
-  $('#qt').textContent = steal ? '搭档抢球' : '看台干扰';
+  m.flashT = 0.18;
+  $('#qt').textContent = steal ? '搭档抢球' : (flash ? '闪光灯白屏' : '看台干扰');
   $('#qm').textContent = steal
     ? '大头突然横插过来，要抢你拍下的球。'
-    : DISTRACTIONS[Math.floor(Math.random() * DISTRACTIONS.length)];
-  $('#qteBtn').textContent = steal ? '喊「我的！」 · 空格' : '专 注 · 空格';
+    : (flash
+      ? '看台的闪光灯连成一片——眼前一阵发白！'
+      : DISTRACTIONS[Math.floor(Math.random() * DISTRACTIONS.length)]);
+  $('#qteBtn').textContent = steal ? '喊「我的！」 · 空格' : '稳 住 · 空格';
   $('#qte').classList.add('on');
   $('#qb').style.width = '100%';
   beep(300, 0.08, 0.04);
+  if (flash) whiteFlash();
+}
+
+function whiteFlash() {
+  const w = $('#whiteFlash');
+  if (!w) return;
+  w.classList.remove('go');
+  void w.offsetWidth;
+  w.classList.add('go');
 }
 
 function resolveQTE(success) {
   const m = M;
   if (!m || m.state !== 'qte' || !m.qte) return;
   const steal = m.qte.steal;
+  const flash = m.qte.flash;
   $('#qte').classList.remove('on');
   m.qte = null;
   m.qteCd = m.cfg.doubles ? rand(4.5, 7.5) : rand(9, 13);
@@ -1041,6 +1159,7 @@ function resolveQTE(success) {
     beep(920, 0.06, 0.04);
     toast(steal ? '「我的！」——你抢回了这一拍。' : '你稳住呼吸，把声音关在耳朵外面。');
   } else {
+    if (flash) whiteFlash();
     if (steal) {
       m.focus = clamp(m.focus - 4, 0, 100);
       S.chem = clamp(S.chem - 1, 0, 100);
