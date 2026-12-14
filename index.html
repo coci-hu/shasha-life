@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>杀头CP · 莎莎的生活</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 标题 ============ -->
+  <section id="title" class="screen active">
+    <div class="tbg" style="background-image:url('assets/cg_trophy.jpg')"></div>
+    <div class="shade"></div>
+    <div class="inner">
+      <div class="ttag">粉丝向同人游戏 · 非官方</div>
+      <h1 class="tt">杀头CP<em> · </em>莎莎的生活</h1>
+      <div class="ts">她只想赢下每一个球</div>
+      <div class="tline"></div>
+      <p class="tdesc">短发，右手横板，世界第一。<br>
+      搭档是个只会接梗的富二代，输球也笑，采访抢麦，还爱上了你。<br>
+      球场上的对手看得见，看台上的对手看不见。</p>
+      <div class="btns">
+        <button id="btnStart" class="btn red">开 始 比 赛</button>
+        <button id="btnContinue" class="btn" style="display:none">继 续 上 次</button>
+        <button id="btnGallery" class="btn ghost">影 像 图 鉴</button>
+        <button id="btnHelp" class="btn ghost">玩 法</button>
+      </div>
+    </div>
+    <div class="tfoot">本作人物与情节均为虚构演绎 · 请勿上升真人<br>建议佩戴耳机，横屏/竖屏均可游玩</div>
+  </section>
+
+  <!-- ============ 剧情 ============ -->
+  <section id="vn" class="screen">
+    <div id="bgA" class="bg"></div>
+    <div id="bgB" class="bg"></div>
+    <div id="cgWrap"><img id="cg" alt=""></div>
+    <div id="cgCap"></div>
+    <div id="hud">
+      <div id="chapLabel">第一章 · 训练馆<small>MORNING SESSION</small></div>
+      <div id="meters">
+        <div class="meter focus"><span class="nm">专注</span><span class="bar"><i id="mFocus"></i></span></div>
+        <div class="meter heart"><span class="nm">心动</span><span class="bar"><i id="mHeart"></i></span></div>
+        <div class="meter chem"><span class="nm">默契</span><span class="bar"><i id="mChem"></i></span></div>
+      </div>
+    </div>
+    <div id="dialog">
+      <div id="nameplate"></div>
+      <div id="dtext"></div>
+      <div id="hint">点击 / 空格 继续</div>
+    </div>
+    <div id="choices"></div>
+  </section>
+
+  <!-- ============ 视频 ============ -->
+  <section id="videoScreen" class="screen">
+    <div class="vbox">
+      <div class="vcap" id="vcap">现场回放</div>
+      <video id="vplayer" playsinline muted loop controls preload="auto"></video>
+      <div class="vbtn"><button id="vContinue" class="btn red">继 续</button></div>
+    </div>
+  </section>
+
+  <!-- ============ 手机 / 社媒 ============ -->
+  <section id="phone" class="screen">
+    <div class="pbg"></div>
+    <div class="phone">
+      <div class="ph"><span>热搜 · 杀头CP</span><b>23:47</b></div>
+      <div class="feed" id="feed"></div>
+      <div class="pchoice" id="pchoice"></div>
+    </div>
+  </section>
+
+  <!-- ============ 比赛 ============ -->
+  <section id="match" class="screen">
+    <canvas id="court"></canvas>
+    <div id="mHud">
+      <div id="mTop">
+        <div id="mTitle">混双模拟赛<small>VS 香港组合 · 7分制</small></div>
+        <div id="score"><span class="s" id="sMe">0</span><span class="vs">:</span><span class="s opp" id="sOp">0</span></div>
+      </div>
+    </div>
+    <div id="mBottom">
+      <div id="focusWrap">
+        <div class="lbl"><span>专注度</span><span id="focusNum">70</span></div>
+        <div id="focusBar"><i></i></div>
+      </div>
+      <div id="rallyInfo">第 0 拍<br>7 分制</div>
+    </div>
+    <div id="qte">
+      <div class="qt" id="qt">看台干扰</div>
+      <div class="qm" id="qm"></div>
+      <div class="qbar"><i id="qb"></i></div>
+      <button id="qteBtn" class="btn red">专 注 · 空格</button>
+    </div>
+    <div id="serveTip"></div>
+    <div id="pointFlash"></div>
+    <button id="mQuit">退出比赛</button>
+  </section>
+
+  <!-- ============ 结局 ============ -->
+  <section id="ending" class="screen">
+    <div class="ebg" id="eBg"></div>
+    <div class="eshade"></div>
+    <div class="ecard">
+      <div class="ekicker" id="eKicker">TRUE END</div>
+      <h2 class="etitle" id="eTitle"></h2>
+      <div class="etext" id="eText"></div>
+      <div class="estats" id="eStats"></div>
+      <div class="ebtns">
+        <button id="eReplay" class="btn red">再 来 一 局</button>
+        <button id="eGallery" class="btn ghost">影 像 图 鉴</button>
+        <button id="eTitleBtn" class="btn ghost">回 到 标 题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 图鉴 ============ -->
+  <section id="gallery" class="screen">
+    <h2>影 像 图 鉴</h2>
+    <div class="gsub">在故事中出现的画面与现场资料</div>
+    <div class="grid" id="grid"></div>
+    <button id="gClose" class="btn ghost">关 闭</button>
+    <div id="lightbox"><img id="lbImg" alt=""><p id="lbCap"></p></div>
+  </section>
+
+  <!-- ============ 玩法 ============ -->
+  <div id="help">
+    <div class="helpbox">
+      <h3>玩 法 说 明</h3>
+      <p><b>剧情</b>：点击对话框或按空格继续。选项会改变「专注 / 心动 / 默契」，并影响结局。</p>
+      <p><b>比赛</b>：左右移动球拍接住来球。</p>
+      <ul>
+        <li>电脑：<b>A / D</b> 或 <b>← / →</b> 移动；<b>空格</b> 专注。</li>
+        <li>手机：手指在屏幕上左右拖动；点击「专注」按钮。</li>
+        <li>球拍击中位置会改变回球角度，连续对拉会越来越快。</li>
+      </ul>
+      <p><b>干扰</b>：看台尖叫、闪光灯、梦女辱骂会打断比赛。<br>
+      在进度条走完前按下「专注」，可以稳住心态；漏掉会掉专注度、球速变快。</p>
+      <p><b>大头抢球</b>：混双里他偶尔会抢你的球。按「专注」喊「我的！」，否则他会把球打飞。</p>
+      <p><b>结局</b>：专注、心动、默契，以及混双决赛的结果，会决定你最后成为谁。</p>
+      <div style="text-align:right;margin-top:18px"><button id="hClose" class="btn ghost">关 闭</button></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
